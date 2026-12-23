@@ -1,0 +1,48 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "population.json",
+      "url": "https://data.stat.gov.lv/api/v1/en/OSP_PUB/START/POP/IR/IRS/IRS010",
+      "query": {
+        "query": [
+          {
+            "code": "INDICATOR",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "ContentsCode",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "TIME",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "table": "IRS010. Population at the beginning of year, population change and key vital statistics by Indicator, Number, per 1,000 inhabitants and Time period",
+      "updated": "2026-06-02T10:12:00Z",
+      "bytes": 20085,
+      "sha256": "8773e85973cd521f02ce6ef485c566d86da21ffe7448c55f0b62934bb4b91edd"
+    }
+  ]
+}

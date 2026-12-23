@@ -1,0 +1,933 @@
+{
+  "name": "latvia-population",
+  "title": "Latvia's Population, Births, Deaths and Migration",
+  "description": "Latvia's population each year since 1920, with births, deaths, marriages, divorces and net migration. It has lost almost a third of its people since 1990 and, at 1.85 million, is back to its size of a century ago.",
+  "keywords": [
+    "latvia population",
+    "population of latvia by year",
+    "latvia birth rate",
+    "latvia deaths per year",
+    "latvia emigration",
+    "latvia net migration",
+    "latvia marriages and divorces",
+    "baltic population decline"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://stat.gov.lv/en/about-osp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Central Statistical Bureau of Latvia, table IRS010, Official Statistics Portal",
+      "path": "https://data.stat.gov.lv/pxweb/en/OSP_PUB/START__POP__IR__IRS/IRS010/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 460,
+    "gate": {
+      "minRows": 107,
+      "key": [
+        "year"
+      ],
+      "dateField": "year",
+      "maxKeyLoss": 0
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/latvia-population.csv",
+      "name": "latvia-population",
+      "title": "Population, births, deaths, marriages, divorces and migration by year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in Latvia on population_date, usually 1 January. Before 1946 there are only the four census counts. Number of people.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "population_date",
+            "type": "date",
+            "description": "Date the population figure is for: 1 January, or census day in 1920, 1925, 1930, 1935, 1959 and 1970. Blank where there is no figure."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year. Number.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths registered during the year. Number. The figures for 1941-1943 evidently leave out most people killed in the war.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "natural_change",
+            "type": "integer",
+            "description": "Births minus deaths. Number of people."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "People who moved to Latvia minus people who left. Number of people. Published from 1946."
+          },
+          {
+            "name": "population_change",
+            "type": "integer",
+            "description": "Natural change plus net migration. Number of people. Published from 1946."
+          },
+          {
+            "name": "marriages",
+            "type": "integer",
+            "description": "Marriages during the year. Number.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "divorces",
+            "type": "integer",
+            "description": "Divorces during the year. Number.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "infant_deaths",
+            "type": "integer",
+            "description": "Deaths of children under one year old. Number.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "births_per_1000",
+            "type": "number",
+            "description": "Live births. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "deaths_per_1000",
+            "type": "number",
+            "description": "Deaths. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "natural_change_per_1000",
+            "type": "number",
+            "description": "Births minus deaths. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "net_migration_per_1000",
+            "type": "number",
+            "description": "Net migration. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "population_change_per_1000",
+            "type": "number",
+            "description": "Population change. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "marriages_per_1000",
+            "type": "number",
+            "description": "Marriages. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "divorces_per_1000",
+            "type": "number",
+            "description": "Divorces. Per 1,000 inhabitants, as published. Blank where not published (for some prewar years and 1939-1945)."
+          },
+          {
+            "name": "infant_deaths_per_1000_births",
+            "type": "number",
+            "description": "Deaths of children under one year old per 1,000 live births, as published."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What to watch for in that year's figures. Blank for most years."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "population",
+      "title": "Latvia's population has fallen by almost a third since 1990, back to its size of a century ago",
+      "description": "People living in Latvia at the start of each year. The number has fallen every year since its 1990 peak except 2022, the year of Russia's full-scale invasion of Ukraine. The four dots are censuses. The 1935 count is for today's smaller territory; the earlier ones appear to use the borders of the time.",
+      "resources": [
+        "latvia-population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "'p'",
+            "as": "s"
+          },
+          {
+            "filter": {
+              "field": "s",
+              "oneOf": [
+                "p"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.population) && datum.population !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.population) / 1000000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.s === 'p' ? 'Population' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Population' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Million people",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 3
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Population"
+                  ],
+                  "range": [
+                    "#111827"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Million people",
+                  "format": ",.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Million people",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 3
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Population"
+                  ],
+                  "range": [
+                    "#111827"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Million people",
+                  "format": ",.2f"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1990,
+                  "v": 2.66814,
+                  "t": "2.67 million in 1990"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Million people",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 3
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1926.5,
+                  "v": 1.844805,
+                  "t": "1.84 million\nin 1925"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": 20,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Million people",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 3
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2026,
+                  "v": 1.845096,
+                  "t": "1.85 million\nin 2026"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": 18,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Million people",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 3
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ".1f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "births-and-deaths",
+      "title": "Latvia had 11,900 births in 2025, the fewest on record, and more than twice as many deaths",
+      "description": "Births and deaths each year since 1920. Births peaked at 42,000 in 1987, fell by more than half in ten years, and are now at their lowest in this series. Deaths have outnumbered births every year since 1991. The gap is for 1944, with no figures, and 1945, when deaths are missing. Deaths in 1941–1943 clearly leave out most war victims.",
+      "resources": [
+        "latvia-population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "fold": [
+              "births",
+              "deaths"
+            ],
+            "as": [
+              "series",
+              "val"
+            ]
+          },
+          {
+            "filter": {
+              "field": "series",
+              "oneOf": [
+                "births",
+                "deaths"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.val) && datum.val !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.val) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.series === 'births' ? 'Births' : datum.series === 'deaths' ? 'Deaths' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Births' ? 0 : datum.lab === 'Deaths' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Number per year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 50000
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Births",
+                    "Deaths"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Series"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Number per year",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Number per year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 50000
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Births",
+                    "Deaths"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Number per year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 50000
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Births",
+                    "Deaths"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "why-it-changed",
+      "title": "Since 1990 Latvia has lost 460,000 people to migration and 380,000 to deaths outnumbering births",
+      "description": "What changed Latvia's population each year since 1946: net migration (people moving in minus people leaving) and natural change (births minus deaths). Until 1988 more people moved in than left in most years. Since 1989 more have left every year except 2022. The largest loss was in 1992, when 53,000 more left than came.",
+      "resources": [
+        "latvia-population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "fold": [
+              "net_migration",
+              "natural_change"
+            ],
+            "as": [
+              "k",
+              "val"
+            ]
+          },
+          {
+            "filter": "toNumber(datum.year) >= 1946 && isValid(datum.val) && datum.val !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.val) / 1000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.k === 'net_migration' ? 'Net migration' : 'Births minus deaths'",
+            "as": "lab"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false,
+              "domain": false,
+              "labelExpr": "toNumber(datum.value) % 10 == 0 ? datum.value : ''",
+              "labelOverlap": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Thousand people per year",
+            "axis": {
+              "grid": true,
+              "tickCount": 7,
+              "format": ",.0f"
+            }
+          },
+          "color": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Net migration",
+                "Births minus deaths"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "labelFontSize": 13
+            }
+          },
+          "tooltip": [
+            {
+              "field": "x",
+              "type": "nominal",
+              "title": "Year"
+            },
+            {
+              "field": "lab",
+              "title": "Series"
+            },
+            {
+              "field": "v",
+              "title": "Thousand people",
+              "format": ",.1f"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.x === 1946 && datum.k === 'net_migration'"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "value": 0
+              },
+              "x2": {
+                "value": "width"
+              },
+              "y": {
+                "datum": 0
+              },
+              "color": {
+                "value": "#6b7280"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
